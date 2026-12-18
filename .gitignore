@@ -14,6 +14,7 @@ node_modules/
 # Logs
 *.log
 
-# Local YouTube publishing notes & video production assets (excluded from public GitHub repo)
+# Local YouTube publishing notes, video production assets & local video-editing skills
 YOUTUBE_PUBLISH.md
 video-production/
+.agents/
