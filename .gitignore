@@ -1,0 +1,15 @@
+# Environment secrets
+.env
+.env.local
+.env*.local
+
+# Local Git channel identity config
+.gitconfig-channel
+
+# Dependencies & build outputs
+node_modules/
+.next/
+.vercel/
+
+# Logs
+*.log
