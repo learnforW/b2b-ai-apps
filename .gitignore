@@ -13,3 +13,7 @@ node_modules/
 
 # Logs
 *.log
+
+# Local YouTube publishing notes & video production assets (excluded from public GitHub repo)
+YOUTUBE_PUBLISH.md
+video-production/
