@@ -10,7 +10,7 @@ These rules mirror `AGENTS.md` and apply unconditionally to all work in `C:\YT-A
 ## 1. Tech Stack & Cost Discipline
 - **Package Manager:** ALWAYS use `pnpm` (deduplicated via `C:\.pnpm-store`). NEVER run `npm install`.
 - **Stack:** Next.js (App Router) + TypeScript + Tailwind CSS + `lucide-react`.
-- **AI SDK:** Official `@google/genai` SDK using **Gemini Flash** models by default.
+- **AI SDK:** Official `@google/genai` SDK defaulting to **`gemini-3.5-flash-lite`** (`process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"`).
 - **Deployment:** Vercel Free Tier (`learnforw`). Every app MUST pass `pnpm build` with zero TypeScript or ESLint errors.
 - **Persistence:** Default to stateless / client-side (`localStorage`, CSV/JSON export) unless an episode explicitly requires a free-tier DB. No paid dependencies.
 

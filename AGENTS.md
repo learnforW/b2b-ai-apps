@@ -13,7 +13,7 @@ This file defines the **non-negotiable engineering, visual, security, and YouTub
   - Next.js (App Router) + TypeScript (strict) + Tailwind CSS + `lucide-react` icons.
 - **AI SDK & Default Model:**
   - Official `@google/genai` SDK.
-  - Default to **Gemini Flash** models (fast latency, high free-tier/low-cost efficiency) unless an episode explicitly requires another model tier.
+  - Default to **`gemini-3.5-flash-lite`** (verified default Flash model; read `process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"` for fast latency and free-tier/low-cost efficiency) unless an episode explicitly requires another model tier.
 - **Deployment Target:**
   - Vercel Free Tier (`learnforw` account).
   - Every app MUST pass `pnpm build` with **zero TypeScript errors** and **zero ESLint errors**.
