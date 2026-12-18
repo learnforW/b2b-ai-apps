@@ -4,7 +4,7 @@ Central production tracker for all B2B AI micro-SaaS episodes built in `C:\YT-An
 
 | Episode | App Name | Folder Path | Target Niche | Status (Planned/Building/QA/Deployed/Published) | Live Vercel URL | GitHub Repo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| EP01 | AI Invoice & Receipt Extractor | apps/ep01-invoice-extractor | Small Business Accounting | Deployed | https://ep01-invoice-extractor.vercel.app | https://github.com/learnforW/b2b-ai-apps |
+| EP01 | AI Invoice & Receipt Extractor | apps/ep01-invoice-extractor | Small Business Accounting | Deployed | https://ep01-invoice-extractor.vercel.app | https://github.com/learnforW/b2b-ai-apps/tree/main/apps/ep01-invoice-extractor |
 
 ## Status Definitions
 - **Planned:** Idea logged; ready for Gate 1 (`SPEC.md`).
