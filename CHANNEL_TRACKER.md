@@ -2,9 +2,9 @@
 
 Central production tracker for all B2B AI micro-SaaS episodes built in `C:\YT-Antigravity-Apps`.
 
-| Episode | App Name | Folder Path | Target Niche | Status (Planned/Building/QA/Deployed/Published) | Live Vercel URL | GitHub Repo |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| EP01 | AI Invoice & Receipt Extractor | apps/ep01-invoice-extractor | Small Business Accounting | Deployed | https://ep01-invoice-extractor.vercel.app | https://github.com/learnforW/b2b-ai-apps/tree/main/apps/ep01-invoice-extractor |
+| Episode | App Name | Folder Path | Target Niche | Status (Planned/Building/QA/Deployed/Unlisted/Scheduled/Published) | Live Vercel URL | GitHub Repo | YouTube URLs |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| EP01 | AI Invoice & Receipt Extractor | apps/ep01-invoice-extractor | Small Business Accounting | Published | https://ep01-invoice-extractor.vercel.app | https://github.com/learnforW/b2b-ai-apps/tree/main/apps/ep01-invoice-extractor | Main: https://youtu.be/vEc_sswqkR4 · Short 1: https://youtube.com/shorts/z2QbRUeNoo4 · Short 2: https://youtube.com/shorts/tW9LfdCjqEs |
 
 ## Status Definitions
 - **Planned:** Idea logged; ready for Gate 1 (`SPEC.md`).
