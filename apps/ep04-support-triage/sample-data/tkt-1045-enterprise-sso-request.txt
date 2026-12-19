@@ -1,0 +1,13 @@
+Ticket-ID: TKT-1045
+From: priya.nair@harbor-analytics.example.com
+Subject: Question about Okta SCIM provisioning on Pro Plan
+
+Hello!
+
+Our team loves the reporting dashboard so far. We are onboarding 18 new analysts next month and wanted to ask whether Okta SCIM group sync is on your Q2 roadmap or available as an add-on to the Pro Plan.
+
+No rush on this — just planning ahead for our security review.
+
+Best,
+Priya Nair
+IT Operations, Harbor Analytics

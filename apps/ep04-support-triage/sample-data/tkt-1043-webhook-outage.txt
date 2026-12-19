@@ -1,0 +1,12 @@
+Ticket-ID: TKT-1043
+From: devon.brooks@apex-logistics.example.com
+Subject: URGENT: Production webhook deliveries returning 502 since 08:15 UTC
+
+Support — this is blocking our live warehouse dispatch right now.
+
+Every single order.created webhook from your API to our production endpoint has been failing with HTTP 502 Bad Gateway for the past 45 minutes. We checked our ingress logs and our servers are healthy — the retries from your EU/US webhook workers are timing out upstream.
+
+We are on the Enterprise SLA tier and have 340 shipments stalled. Please escalate this to Tier 2 engineering immediately and let us know an ETA.
+
+Devon Brooks
+Lead Platform Engineer, Apex Logistics

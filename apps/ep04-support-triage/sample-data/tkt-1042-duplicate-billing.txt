@@ -1,0 +1,13 @@
+Ticket-ID: TKT-1042
+From: maya.chen@northstar-ops.example.com
+Subject: Duplicate $89.00 Pro Plan charge on invoice #NS-8821
+
+Hi Support Team,
+
+We noticed our corporate card was billed twice for our monthly Pro Plan subscription 4 days ago (Order age: 4 days, Invoice #NS-8821). Both charges are $89.00 each on the same statement date.
+
+Could you please review our billing ledger and refund the duplicate $89.00 charge? We want to keep our active subscription running without interruption.
+
+Thanks,
+Maya Chen
+Operations Manager, Northstar Ops
