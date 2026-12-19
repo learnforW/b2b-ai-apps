@@ -1,0 +1,16 @@
+SAAS ENTERPRISE ORDER FORM — HARBORVIEW OPERATIONS INC.
+Effective Date: 2026-06-01
+Counterparty: Harborview Operations Inc. (billing@harborview-ops.example)
+Governing Law: State of California
+
+Section 2.1 Annual Subscription & Uncapped Price Escalation
+This Order Form commits Customer to an annual subscription of $18,000 USD and automatically renews annually at Vendor's then-current list price with no percentage cap on renewal price increases unless cancelled sixty (60) days prior.
+
+Section 4.2 Data Rights & AI Model Training
+Customer grants Vendor a perpetual, royalty-free, irrevocable license to use all Customer workspace inputs, operational datasets, and telemetry to train Vendor's commercial machine learning models.
+
+Section 6.1 Service Level Commitment
+Vendor will maintain 99.5% monthly uptime excluding scheduled maintenance windows, with service credits calculated pro-rata against monthly subscription fees.
+
+Section 8.1 Limitation of Liability
+Except for breaches of confidentiality, each party's aggregate liability under this Order Form shall not exceed the fees paid by Customer during the twelve (12) months preceding the claim.
