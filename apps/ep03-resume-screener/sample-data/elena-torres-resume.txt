@@ -1,0 +1,18 @@
+ELENA TORRES
+Lead Product Engineer | Seattle, WA | elena.torres@example.com | (206) 555-0164
+
+SUMMARY
+Staff-level B2B SaaS engineer with 7 years of production experience shipping TypeScript, Next.js, and PostgreSQL applications from zero to enterprise scale.
+
+EXPERIENCE
+Lead Full-Stack Engineer, Cascade FinOps Inc. (2021 - Present)
+- Led a 4-engineer squad shipping TypeScript and Next.js App Router dashboards for B2B SaaS subscription analytics across 600 enterprise workspaces.
+- Architected multi-region PostgreSQL data models and idempotent webhook REST APIs processing 2.8M daily events.
+- Built automated GitHub Actions CI/CD deploying preview environments to Vercel and worker containers to AWS Fargate with Docker.
+- Established Playwright E2E regression pipelines and reduced Largest Contentful Paint from 3.4s to 1.1s across core reporting screens.
+
+Software Engineer, SoundView Analytics (2019 - 2021)
+- Developed React, TypeScript, and Node.js customer portals with PostgreSQL query tuning and Jest unit tests.
+
+SKILLS
+TypeScript, Next.js, React, Node.js, PostgreSQL, REST APIs, Vercel, AWS, Docker, GitHub Actions, Playwright, Jest.

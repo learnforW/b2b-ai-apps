@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & build outputs
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel deployment metadata
+.vercel/
+
+# Channel-only publishing notes
+YOUTUBE_PUBLISH.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

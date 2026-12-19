@@ -1,0 +1,4 @@
+allowBuilds:
+  protobufjs: false
+  unrs-resolver: false
+  sharp: false

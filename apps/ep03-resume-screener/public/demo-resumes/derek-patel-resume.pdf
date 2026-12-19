@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1580 >>
+stream
+BT
+/F2 17 Tf
+1 0 0 1 54 755 Tm
+(DEREK PATEL) Tj
+/F1 10 Tf
+1 0 0 1 54 733 Tm
+(Full-Stack Developer | Denver, CO | derek.patel@example.com | \(303\) 555-0187) Tj
+/F2 11.5 Tf
+1 0 0 1 54 713 Tm
+(SUMMARY) Tj
+/F1 10 Tf
+1 0 0 1 54 697 Tm
+(Full-stack web developer with 4.5 years of experience building client web portals and) Tj
+/F1 10 Tf
+1 0 0 1 54 683 Tm
+(Node.js backend services for mid-market agency clients.) Tj
+/F2 11.5 Tf
+1 0 0 1 54 664 Tm
+(EXPERIENCE) Tj
+/F1 10 Tf
+1 0 0 1 54 648 Tm
+(Full-Stack Developer, Summit Ridge Digital Agency \(2022 - Present\): Built React and) Tj
+/F1 10 Tf
+1 0 0 1 54 634 Tm
+(TypeScript marketing portals and contributed to two Next.js prototype apps for agency) Tj
+/F1 10 Tf
+1 0 0 1 54 620 Tm
+(retainer clients.) Tj
+/F1 10 Tf
+1 0 0 1 54 601 Tm
+(Implemented PostgreSQL tables and Express REST endpoints for customer onboarding forms) Tj
+/F1 10 Tf
+1 0 0 1 54 587 Tm
+(and third-party CRM webhooks.) Tj
+/F1 10 Tf
+1 0 0 1 54 568 Tm
+(Containerized Node.js microservices with Docker and deployed staging environments to) Tj
+/F1 10 Tf
+1 0 0 1 54 554 Tm
+(Google Cloud Run via basic GitHub Actions scripts.) Tj
+/F1 10 Tf
+1 0 0 1 54 535 Tm
+(Junior Web Developer, RedRock Creative \(2021 - 2022\): Maintained JavaScript front-end) Tj
+/F1 10 Tf
+1 0 0 1 54 521 Tm
+(components and assisted QA analysts with manual cross-browser regression testing.) Tj
+/F2 11.5 Tf
+1 0 0 1 54 502 Tm
+(CORE SKILLS) Tj
+/F1 10 Tf
+1 0 0 1 54 486 Tm
+(JavaScript, TypeScript, React, Express.js, PostgreSQL, Docker, Google Cloud Run, Git,) Tj
+/F1 10 Tf
+1 0 0 1 54 472 Tm
+(Manual QA.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2027
+%%EOF

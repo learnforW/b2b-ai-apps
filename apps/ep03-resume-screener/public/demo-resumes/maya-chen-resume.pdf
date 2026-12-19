@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1964 >>
+stream
+BT
+/F2 17 Tf
+1 0 0 1 54 755 Tm
+(MAYA CHEN) Tj
+/F1 10 Tf
+1 0 0 1 54 733 Tm
+(Senior Full-Stack Engineer | Austin, TX | maya.chen@example.com | \(512\) 555-0142) Tj
+/F2 11.5 Tf
+1 0 0 1 54 713 Tm
+(SUMMARY) Tj
+/F1 10 Tf
+1 0 0 1 54 697 Tm
+(Full-stack software engineer with 6 years of production experience building) Tj
+/F1 10 Tf
+1 0 0 1 54 683 Tm
+(high-throughput B2B SaaS platforms using TypeScript, Next.js App Router, PostgreSQL,) Tj
+/F1 10 Tf
+1 0 0 1 54 669 Tm
+(and cloud CI/CD pipelines.) Tj
+/F2 11.5 Tf
+1 0 0 1 54 650 Tm
+(EXPERIENCE) Tj
+/F1 10 Tf
+1 0 0 1 54 634 Tm
+(Senior Full-Stack Engineer, CloudLedger Systems \(2022 - Present\): Architected) Tj
+/F1 10 Tf
+1 0 0 1 54 620 Tm
+(multi-tenant B2B billing and invoicing dashboards in TypeScript and Next.js App Router) Tj
+/F1 10 Tf
+1 0 0 1 54 606 Tm
+(serving 14,000 weekly business users.) Tj
+/F1 10 Tf
+1 0 0 1 54 587 Tm
+(Designed normalized PostgreSQL schemas and typed REST API route handlers with Zod) Tj
+/F1 10 Tf
+1 0 0 1 54 573 Tm
+(validation and role-based access control, handling 1.2M monthly API requests.) Tj
+/F1 10 Tf
+1 0 0 1 54 554 Tm
+(Automated zero-downtime Vercel and AWS ECS Docker deployments with GitHub Actions) Tj
+/F1 10 Tf
+1 0 0 1 54 540 Tm
+(CI/CD, cutting release rollback time by 70 percent.) Tj
+/F1 10 Tf
+1 0 0 1 54 521 Tm
+(Built end-to-end Playwright and Vitest test suites and optimized React Server) Tj
+/F1 10 Tf
+1 0 0 1 54 507 Tm
+(Components, lowering p95 API and page latency by 42 percent.) Tj
+/F1 10 Tf
+1 0 0 1 54 488 Tm
+(Software Engineer, HarborPeak Software \(2020 - 2022\): Delivered TypeScript and React) Tj
+/F1 10 Tf
+1 0 0 1 54 474 Tm
+(workflow tools for SMB logistics teams and maintained PostgreSQL reporting pipelines.) Tj
+/F2 11.5 Tf
+1 0 0 1 54 455 Tm
+(CORE SKILLS) Tj
+/F1 10 Tf
+1 0 0 1 54 439 Tm
+(TypeScript, Next.js App Router, React, Node.js, PostgreSQL, Prisma, REST APIs, Vercel,) Tj
+/F1 10 Tf
+1 0 0 1 54 425 Tm
+(AWS, Docker, GitHub Actions, Playwright, Vitest.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2411
+%%EOF
