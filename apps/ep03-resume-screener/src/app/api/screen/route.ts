@@ -295,15 +295,31 @@ export async function POST(request: Request) {
           },
         ];
 
-    const response = await ai.models.generateContent({
-      model,
-      contents: [{ role: "user", parts }],
-      config: {
-        temperature: 0.1,
-        responseMimeType: "application/json",
-        responseSchema: resumeExtractionSchema,
-      },
-    });
+    const generateWithRetry = async () => {
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          return await ai.models.generateContent({
+            model,
+            contents: [{ role: "user", parts }],
+            config: {
+              temperature: 0.1,
+              responseMimeType: "application/json",
+              responseSchema: resumeExtractionSchema,
+            },
+          });
+        } catch (err) {
+          lastErr = err;
+          const msg = err instanceof Error ? err.message.toLowerCase() : "";
+          const isTransient = msg.includes("503") || msg.includes("unavailable") || msg.includes("high demand");
+          if (!isTransient || attempt === 2) throw err;
+          await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+        }
+      }
+      throw lastErr;
+    };
+
+    const response = await generateWithRetry();
 
     const rawText = response.text?.trim();
     if (!rawText) {
