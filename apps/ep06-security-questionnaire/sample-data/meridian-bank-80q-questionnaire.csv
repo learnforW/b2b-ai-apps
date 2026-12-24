@@ -1,0 +1,81 @@
+﻿ID,Domain,Question
+Q01,Encryption,Is all customer data encrypted in transit using TLS 1.2 or TLS 1.3?
+Q02,Encryption,Do public web endpoints enforce HTTP Strict Transport Security (HSTS)?
+Q03,Encryption,Are production databases and object storage encrypted at rest with AES-256?
+Q04,Encryption,Are database backups encrypted at rest?
+Q05,Encryption,How are platform encryption keys managed and rotated?
+Q06,Encryption,Do you support Customer-Managed Encryption Keys (CMEK / BYOK) backed by FIPS 140-3 dedicated HSMs?
+Q07,Encryption,Are AEAD strong cipher suites used for TLS connections?
+Q08,Encryption,Are encryption keys rotated at least annually?
+Q09,Encryption,Does your platform use post-quantum Kyber-1024 lattice cryptography for all internal RPC traffic?
+Q10,Encryption,Is customer data sent to AI endpoints encrypted in transit?
+Q11,Encryption,Are hardcoded API keys blocked from entering source repositories?
+Q12,Encryption,Do employee laptops enforce full-disk encryption via FileVault or BitLocker?
+Q13,Access Control,Is multi-factor authentication (MFA) mandatory for all employee production access?
+Q14,Access Control,Do you support SAML 2.0 or OIDC Single Sign-On (SSO) for administrative access?
+Q15,Access Control,Is production access governed by Role-Based Access Control (RBAC) and least privilege?
+Q16,Access Control,How frequently do you perform formal user access reviews?
+Q17,Access Control,Within what SLA are offboarded employee credentials revoked?
+Q18,Access Control,Are shared or generic root accounts prohibited in production?
+Q19,Access Control,Are tenant datasets isolated from one another in your multi-tenant database?
+Q20,Access Control,Do employee workstations enforce automatic screen locking after inactivity?
+Q21,Access Control,Do you support hardware FIDO2 biometric passkeys for customer end-user sign-in with SCIM 2.0 auto-deprovisioning?
+Q22,Access Control,Are privilege changes logged in centralized audit trails?
+Q23,Access Control,Are authentication events recorded in append-only security logs?
+Q24,Access Control,Do employees sign confidentiality and NDA agreements upon hire?
+Q25,Infrastructure,Which cloud provider and primary region host your production workloads?
+Q26,Infrastructure,Are production databases placed inside private VPC subnets?
+Q27,Infrastructure,Do you deploy a Web Application Firewall (WAF) and DDoS protection?
+Q28,Infrastructure,Are production and staging/development environments isolated in separate cloud accounts?
+Q29,Infrastructure,Is real customer production data prohibited in non-production environments?
+Q30,Infrastructure,Can you guarantee EU-only sovereign data residency strictly within Frankfurt (eu-central-1)?
+Q31,Infrastructure,Do production databases run in a Multi-AZ high-availability configuration?
+Q32,Infrastructure,How often are automated database backups taken and how long are they retained?
+Q33,Infrastructure,Is point-in-time recovery (PITR) enabled for production databases?
+Q34,Infrastructure,Are encrypted database backups replicated to a secondary geographic region?
+Q35,Infrastructure,What are your documented Recovery Point Objective (RPO) and Recovery Time Objective (RTO)?
+Q36,Infrastructure,How often do you test backup restoration procedures?
+Q37,Infrastructure,Do you maintain an air-gapped physical tape backup vault in an underground bunker?
+Q38,Infrastructure,Do you guarantee a financially backed 99.999% uptime SLA with automatic 50% fee credits?
+Q39,AppSec & SDLC,Does every production code change require peer review prior to merge?
+Q40,AppSec & SDLC,Are automated CI unit and integration tests enforced via branch protection?
+Q41,AppSec & SDLC,Do you run Static Application Security Testing (SAST) on pull requests?
+Q42,AppSec & SDLC,Do you run automated software composition analysis (SCA) for dependency vulnerabilities?
+Q43,AppSec & SDLC,Do you scan pull requests for accidentally committed secrets?
+Q44,AppSec & SDLC,How frequently are automated infrastructure and container vulnerability scans run?
+Q45,AppSec & SDLC,What is your remediation SLA for Critical (CVSS 9.0+) vulnerabilities?
+Q46,AppSec & SDLC,What are your remediation SLAs for High and Medium severity vulnerabilities?
+Q47,AppSec & SDLC,Have you completed an annual CREST-accredited third-party external penetration test?
+Q48,AppSec & SDLC,"Do you run a public bug bounty program on HackerOne with $50,000 minimum payouts?"
+Q49,AppSec & SDLC,Are centrally managed EDR agents deployed on all corporate laptops?
+Q50,AppSec & SDLC,Are operating system security patches automatically enforced on employee endpoints?
+Q51,AppSec & SDLC,Do all employees complete annual security awareness and phishing training?
+Q52,AppSec & SDLC,Are background checks performed on US-based employees prior to start date?
+Q53,Incident & Audit,How long are centralized security and administrative audit logs retained?
+Q54,Incident & Audit,Are security audit logs protected in an append-only archive?
+Q55,Incident & Audit,Do you have automated alerting for anomalous logins and error spikes?
+Q56,Incident & Audit,Do you staff a 24/7 dedicated physical Security Operations Center (SOC) with on-site analysts?
+Q57,Incident & Audit,Do you maintain a documented Incident Response Plan (IRP) tested annually?
+Q58,Incident & Audit,Within how many hours do you notify affected customers of a confirmed data breach?
+Q59,Incident & Audit,Does breach notification include root cause analysis and remediation steps?
+Q60,Compliance,Have you completed a SOC 2 Type I examination?
+Q61,Compliance,"Do you currently hold an active, issued SOC 2 Type II audit report?"
+Q62,Compliance,Are you currently certified to ISO 27001?
+Q63,Compliance,Do you sign HIPAA Business Associate Agreements (BAAs) for Protected Health Information?
+Q64,Compliance,Do you hold PCI-DSS Level 1 certification for processing raw credit card numbers?
+Q65,Compliance,Are you FedRAMP Moderate or High authorized for US federal workloads?
+Q66,Compliance,Do you currently carry at least $10M in Cyber Liability Insurance coverage?
+Q67,Compliance,Are you certified under the German BSI C5 cloud computing compliance criteria?
+Q68,Compliance,Do you maintain a reviewed subprocessor register with annual vendor security checks?
+Q69,Privacy & AI,Can customers export their workspace data in CSV or JSON format on demand?
+Q70,Privacy & AI,Within how many days is active customer data permanently deleted upon contract termination?
+Q71,Privacy & AI,How are customer records removed from encrypted database backups after termination?
+Q72,Privacy & AI,Is customer data ever used to train third-party or foundation AI models?
+Q73,Privacy & AI,Do your AI vendor integrations enforce zero-data-retention contractual terms?
+Q74,Privacy & AI,Which key cloud and payment subprocessors are listed on your approved register?
+Q75,Privacy & AI,Do you store or process raw payment card numbers on your own servers?
+Q76,Privacy & AI,How is multi-tenant isolation enforced in server-side application code?
+Q77,Privacy & AI,Have you appointed an external EU Data Protection Officer (DPO) registered with CNIL in Paris?
+Q78,Privacy & AI,Are employee administrative API actions captured in centralized logs?
+Q79,Privacy & AI,Do you perform annual tabletop exercises to validate incident response readiness?
+Q80,Privacy & AI,Are subprocessor SOC 2 or equivalent attestations reviewed at least annually?

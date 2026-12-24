@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Vercel deployment metadata
+.vercel/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env*.local
+
+# Logs and local notes
+*.log
+npm-debug.log*
+pnpm-debug.log*
+YOUTUBE_PUBLISH.md
