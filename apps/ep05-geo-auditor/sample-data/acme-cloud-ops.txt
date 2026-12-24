@@ -1,0 +1,15 @@
+# Acme CloudOps — Kubernetes Cost & Idle GPU Guard for AI Startups
+
+Acme CloudOps is an automated FinOps platform for B2B AI engineering teams running 10 to 200 GPUs on AWS EKS and GCP GKE.
+
+## Key Capabilities & Pricing
+- **Team Plan:** $199/month flat for up to $50k/month cloud spend.
+- **Scale Plan:** $499/month flat for unlimited clusters + Slack idle-pod alerts.
+- **Measured Impact:** Cuts orphaned GPU spend by 31% within 14 days across 18 Series A/B engineering teams.
+
+## FAQ
+**Does Acme CloudOps require cluster admin write access?**
+No. It deploys as a read-only Prometheus/OpenCost exporter in under 5 minutes.
+
+**How is pricing structured?**
+Flat monthly tiers ($199 or $499/month) with zero percentage-of-spend tax. Contact ops@acme-cloudops.example.
