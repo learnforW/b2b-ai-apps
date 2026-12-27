@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
 import { NextResponse } from "next/server";
+import { parseFlexibleNumber } from "@/lib/invoice-guards";
 import { checkRateLimit } from "@/lib/rate-limit";
 import {
   ALLOWED_MIME_TYPES,
@@ -95,9 +96,7 @@ const invoiceResponseSchema: Schema = {
 };
 
 function roundMoney(value: unknown): number {
-  const num = typeof value === "number" ? value : Number(value);
-  if (!Number.isFinite(num)) return 0;
-  return Math.round(num * 100) / 100;
+  return parseFlexibleNumber(value);
 }
 
 function normalizeCategory(value: unknown): InvoiceCategory {
@@ -244,7 +243,8 @@ export async function POST(request: Request) {
       "Rules:",
       "- Return exact vendorName, invoiceNumber, invoiceDate (YYYY-MM-DD), 3-letter currency (default USD), subtotal, tax, totalAmount, category, and every visible line item.",
       `- Choose category strictly from: ${INVOICE_CATEGORIES.join(", ")}.`,
-      "- Ensure numbers are numeric (no currency symbols) and subtotal + tax matches totalAmount when present.",
+      "- Ensure numbers are numeric (no currency symbols). If the document uses European comma decimals (e.g. 1.234,56 EUR), convert them cleanly to standard decimal numbers (e.g. 1234.56).",
+      "- Extract the exact printed subtotal, tax, and totalAmount as shown on the document without altering printed totals.",
       "- Never invent line items that are not shown on the document.",
     ].join("\n");
 

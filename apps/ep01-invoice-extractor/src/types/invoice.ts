@@ -44,6 +44,7 @@ export interface ExtractedInvoiceData {
 export interface InvoiceRecord extends ExtractedInvoiceData {
   id: string;
   fileName: string;
+  fileHash?: string;
   mimeType: string;
   model: string;
   processingMs: number;

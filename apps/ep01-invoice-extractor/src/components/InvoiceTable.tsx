@@ -2,7 +2,9 @@
 
 import { Fragment, useState } from "react";
 import {
+  AlertTriangle,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   Copy,
@@ -12,6 +14,11 @@ import {
   Trash2,
 } from "lucide-react";
 import { formatCurrency, formatDuration } from "@/lib/csv";
+import {
+  findSemanticDuplicate,
+  getInvoiceMathAudit,
+  parseFlexibleNumber,
+} from "@/lib/invoice-guards";
 import {
   INVOICE_CATEGORIES,
   type InvoiceCategory,
@@ -43,10 +50,43 @@ const CATEGORY_BADGE_STYLES: Record<InvoiceCategory, string> = {
     "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200",
 };
 
-function parseNumberInput(value: string): number {
-  const num = Number(value);
-  if (!Number.isFinite(num)) return 0;
-  return Math.round(num * 100) / 100;
+function NumericCellInput({
+  value,
+  ariaLabel,
+  onCommit,
+  className,
+}: {
+  value: number;
+  ariaLabel: string;
+  onCommit: (next: number) => void;
+  className: string;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+
+  return (
+    <input
+      type="text"
+      inputMode="decimal"
+      value={editing ? draft : String(value)}
+      aria-label={ariaLabel}
+      onFocus={() => {
+        setDraft(String(value));
+        setEditing(true);
+      }}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => {
+        setEditing(false);
+        onCommit(parseFlexibleNumber(draft));
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.currentTarget.blur();
+        }
+      }}
+      className={className}
+    />
+  );
 }
 
 export function InvoiceTable({
@@ -76,6 +116,13 @@ export function InvoiceTable({
     selectedCategory === "All"
       ? invoices
       : invoices.filter((inv) => inv.category === selectedCategory);
+
+  const mismatchCount = invoices.filter(
+    (inv) => getInvoiceMathAudit(inv.subtotal, inv.tax, inv.totalAmount).hasMismatch
+  ).length;
+  const duplicateCount = invoices.filter((inv) =>
+    Boolean(findSemanticDuplicate(inv, invoices, inv.id))
+  ).length;
 
   return (
     <section
@@ -125,39 +172,61 @@ export function InvoiceTable({
         </div>
       </div>
 
-      {/* Category Filter Strip */}
+      {/* Category Filter Strip + Month-End Guardrails Badge */}
       {invoices.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-          {(["All", ...INVOICE_CATEGORIES] as const).map((cat) => {
-            const count =
-              cat === "All"
-                ? invoices.length
-                : invoices.filter((inv) => inv.category === cat).length;
-            const active = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-slate-900 text-white dark:bg-indigo-500 dark:text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                }`}
-              >
-                <span>{cat}</span>
-                <span
-                  className={`rounded-full px-1.5 text-xs ${
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3 dark:border-slate-800/80 dark:bg-slate-950/40">
+          <div className="flex flex-wrap items-center gap-2">
+            {(["All", ...INVOICE_CATEGORIES] as const).map((cat) => {
+              const count =
+                cat === "All"
+                  ? invoices.length
+                  : invoices.filter((inv) => inv.category === cat).length;
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                      ? "bg-slate-900 text-white dark:bg-indigo-500 dark:text-white"
+                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{cat}</span>
+                  <span
+                    className={`rounded-full px-1.5 text-xs ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {mismatchCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 dark:border-rose-800/80 dark:bg-rose-950/60 dark:text-rose-300">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                {mismatchCount} Math Mismatch{mismatchCount === 1 ? "" : "es"}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Subtotal + Tax = Total Verified
+              </span>
+            )}
+            {duplicateCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 dark:border-amber-800/80 dark:bg-amber-950/60 dark:text-amber-300">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                {duplicateCount} Duplicate Invoice{duplicateCount === 1 ? "" : "s"}
+              </span>
+            )}
+          </div>
         </div>
       )}
 
@@ -204,6 +273,8 @@ export function InvoiceTable({
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {visibleInvoices.map((inv) => {
                 const isExpanded = Boolean(expandedIds[inv.id]);
+                const mathAudit = getInvoiceMathAudit(inv.subtotal, inv.tax, inv.totalAmount);
+                const isSemanticDup = Boolean(findSemanticDuplicate(inv, invoices, inv.id));
                 return (
                   <Fragment key={inv.id}>
                     <tr className="align-middle transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
@@ -235,9 +306,27 @@ export function InvoiceTable({
                           }
                           className="w-full min-w-[215px] rounded-md border border-transparent bg-transparent px-2 py-1.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-white dark:hover:border-slate-700 dark:focus:bg-slate-950"
                         />
-                        <div className="px-2 text-xs text-slate-500 dark:text-slate-400">
-                          {inv.fileName} &bull; {formatDuration(inv.processingMs)} &bull;{" "}
-                          {inv.lineItems.length} item{inv.lineItems.length === 1 ? "" : "s"}
+                        <div className="flex flex-wrap items-center gap-2 px-2 text-xs text-slate-500 dark:text-slate-400">
+                          <span>
+                            {inv.fileName} &bull; {formatDuration(inv.processingMs)} &bull;{" "}
+                            {inv.lineItems.length} item{inv.lineItems.length === 1 ? "" : "s"}
+                          </span>
+                          {mathAudit.hasMismatch && (
+                            <span
+                              title={`Expected ${formatCurrency(mathAudit.expectedTotal, inv.currency)} (Subtotal + Tax)`}
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-rose-300 bg-rose-50 px-1.5 py-0.5 font-semibold text-rose-700 dark:border-rose-800 dark:bg-rose-950/70 dark:text-rose-300"
+                            >
+                              <AlertTriangle className="h-3 w-3" />
+                              Math Mismatch ({mathAudit.delta > 0 ? "+" : ""}
+                              {mathAudit.delta.toFixed(2)})
+                            </span>
+                          )}
+                          {isSemanticDup && (
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                              <AlertTriangle className="h-3 w-3" />
+                              Duplicate Invoice
+                            </span>
+                          )}
                         </div>
                       </td>
 
@@ -306,49 +395,35 @@ export function InvoiceTable({
 
                       {/* Subtotal */}
                       <td className="px-2 py-3 text-right">
-                        <input
-                          type="number"
-                          step="0.01"
+                        <NumericCellInput
                           value={inv.subtotal}
-                          aria-label="Subtotal"
-                          onChange={(e) =>
-                            onUpdateInvoice(inv.id, {
-                              subtotal: parseNumberInput(e.target.value),
-                            })
-                          }
-                          className="w-[84px] rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-right text-sm tabular-nums text-slate-700 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-slate-200 dark:hover:border-slate-700 dark:focus:bg-slate-950"
+                          ariaLabel="Subtotal"
+                          onCommit={(next) => onUpdateInvoice(inv.id, { subtotal: next })}
+                          className="w-[88px] rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-right text-sm tabular-nums text-slate-700 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-slate-200 dark:hover:border-slate-700 dark:focus:bg-slate-950"
                         />
                       </td>
 
                       {/* Tax */}
                       <td className="px-2 py-3 text-right">
-                        <input
-                          type="number"
-                          step="0.01"
+                        <NumericCellInput
                           value={inv.tax}
-                          aria-label="Tax"
-                          onChange={(e) =>
-                            onUpdateInvoice(inv.id, {
-                              tax: parseNumberInput(e.target.value),
-                            })
-                          }
-                          className="w-[76px] rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-right text-sm tabular-nums text-slate-700 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-slate-200 dark:hover:border-slate-700 dark:focus:bg-slate-950"
+                          ariaLabel="Tax"
+                          onCommit={(next) => onUpdateInvoice(inv.id, { tax: next })}
+                          className="w-[78px] rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-right text-sm tabular-nums text-slate-700 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-slate-200 dark:hover:border-slate-700 dark:focus:bg-slate-950"
                         />
                       </td>
 
                       {/* Total Amount */}
                       <td className="px-2 py-3 text-right">
-                        <input
-                          type="number"
-                          step="0.01"
+                        <NumericCellInput
                           value={inv.totalAmount}
-                          aria-label="Total Amount"
-                          onChange={(e) =>
-                            onUpdateInvoice(inv.id, {
-                              totalAmount: parseNumberInput(e.target.value),
-                            })
-                          }
-                          className="w-[88px] rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-right text-sm font-semibold tabular-nums text-slate-900 transition-colors hover:border-slate-200 focus:border-indigo-500 focus:bg-white focus:outline-none dark:text-white dark:hover:border-slate-700 dark:focus:bg-slate-950"
+                          ariaLabel="Total Amount"
+                          onCommit={(next) => onUpdateInvoice(inv.id, { totalAmount: next })}
+                          className={`w-[92px] rounded-md border bg-transparent px-1.5 py-1.5 text-right text-sm font-semibold tabular-nums transition-colors focus:bg-white focus:outline-none dark:focus:bg-slate-950 ${
+                            mathAudit.hasMismatch
+                              ? "border-rose-400 text-rose-600 dark:border-rose-700 dark:text-rose-300"
+                              : "border-transparent text-slate-900 hover:border-slate-200 dark:text-white dark:hover:border-slate-700"
+                          }`}
                         />
                       </td>
 

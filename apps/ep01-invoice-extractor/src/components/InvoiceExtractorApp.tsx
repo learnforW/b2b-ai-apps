@@ -8,6 +8,7 @@ import { KpiCards } from "@/components/KpiCards";
 import { UploadZone } from "@/components/UploadZone";
 import { invoicesToCsv } from "@/lib/csv";
 import { DEMO_INVOICE_ASSETS } from "@/lib/demo-files";
+import { computeFileSha256 } from "@/lib/invoice-guards";
 import {
   ALLOWED_MIME_TYPES,
   MAX_FILE_SIZE_BYTES,
@@ -155,8 +156,12 @@ export function InvoiceExtractorApp() {
   const processFiles = useCallback(async (files: File[]) => {
     setErrorBanner(null);
 
-    const validFiles: File[] = [];
+    const validFiles: { file: File; fileHash: string }[] = [];
     const validationErrors: string[] = [];
+    const existingInvoices = getInvoicesSnapshot();
+    const seenHashes = new Set(
+      existingInvoices.map((inv) => inv.fileHash).filter((h): h is string => Boolean(h))
+    );
 
     for (const file of files) {
       if (!(ALLOWED_MIME_TYPES as readonly string[]).includes(file.type)) {
@@ -176,7 +181,18 @@ export function InvoiceExtractorApp() {
         );
         continue;
       }
-      validFiles.push(file);
+
+      const fileHash = await computeFileSha256(file);
+      if (seenHashes.has(fileHash)) {
+        const existingMatch = existingInvoices.find((inv) => inv.fileHash === fileHash);
+        const matchLabel = existingMatch ? ` (already extracted as "${existingMatch.vendorName}")` : "";
+        validationErrors.push(
+          `Duplicate file skipped: "${file.name}" is identical to a previously uploaded invoice${matchLabel}.`
+        );
+        continue;
+      }
+      seenHashes.add(fileHash);
+      validFiles.push({ file, fileHash });
     }
 
     if (validationErrors.length > 0) {
@@ -187,10 +203,13 @@ export function InvoiceExtractorApp() {
       return;
     }
 
-    const batchItems: { queueId: string; file: File }[] = validFiles.map((file) => ({
-      queueId: createId(),
-      file,
-    }));
+    const batchItems: { queueId: string; file: File; fileHash: string }[] = validFiles.map(
+      ({ file, fileHash }) => ({
+        queueId: createId(),
+        file,
+        fileHash,
+      })
+    );
 
     setQueue(
       batchItems.map(({ queueId, file }) => ({
@@ -204,7 +223,7 @@ export function InvoiceExtractorApp() {
     setIsProcessing(true);
 
     try {
-      for (const { queueId, file } of batchItems) {
+      for (const { queueId, file, fileHash } of batchItems) {
         setQueue((prev) =>
           prev.map((item) =>
             item.id === queueId ? { ...item, status: "processing" } : item
@@ -262,6 +281,7 @@ export function InvoiceExtractorApp() {
             id: createId(),
             ...payload.data,
             fileName: payload.meta.fileName,
+            fileHash,
             mimeType: payload.meta.mimeType,
             model: payload.meta.model,
             processingMs: payload.meta.processingMs,
